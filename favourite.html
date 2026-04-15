@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Favourite Recipes</title>
+  <style>
+    body {
+      margin: 0px;
+      font-family: fantasy;
+      background-color: #f9f9f9;
+      min-height: 100vh;
+      background: url('favourite.png') no-repeat;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      height: 80px;
+      width: 100%;
+      background-color: darkolivegreen;
+      color: white;
+      box-shadow:2px 5px 16px rgba(0, 0, 0, 0.25);
+
+    }
+    .logo {
+         font-size: 40px;
+         margin-left:20px; 
+        }
+    .to_home {
+      font-size: 20px;
+      color: white;
+      margin-right: 25px;
+    }
+    .content { padding: 100px 20px 20px 20px; }
+    .recipe-card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      padding: 15px;
+      margin-bottom: 20px;
+      max-width: 400px;
+    }
+    .recipe-card img {
+      max-width: 100%;
+      border-radius: 6px;
+    }
+    .recipe-card h3 { margin: 10px 0; }
+    .recipe-card a {
+      display: inline-block;
+      margin-top: 10px;
+      text-decoration: none;
+      color: darkolivegreen;
+      font-weight: bold;
+    }
+    .remove-btn {
+      display: inline-block;
+      margin-top: 10px;
+      background: crimson;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .remove-btn:hover { background: darkred; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <p class="logo">
+      <b style="color: red;">R</b>ecipe<b style="color: red;">{</b><b style="color:white;">}</b><b style="color: red;">F</b>inder
+    </p>
+    <a href="index.html" class="to_home">HOME</a>
+  </div>
+
+  <section class="content" id="favourites-section">
+    <p>Loading your favourites...</p>
+  </section>
+
+  <script>
+    const user = localStorage.getItem("loggedInUser");
+    const section = document.getElementById("favourites-section");
+
+    if (!user) {
+      alert("You must login to view favourites!");
+      window.location.href = "login.html";
+    } else {
+      let favourites = JSON.parse(localStorage.getItem(user + "_favourites")) || [];
+
+      if (favourites.length === 0) {
+        section.innerHTML = "<p>You have no favourite recipes yet.</p>";
+      } else {
+        section.innerHTML = "";
+        favourites.forEach((fav, index) => {
+          const card = document.createElement("div");
+          card.className = "recipe-card";
+          card.innerHTML = `
+            <img src="${fav.image}" alt="${fav.title}" />
+            <h3>${fav.title}</h3>
+            <a href="recipe.html?id=${fav.id}">View Recipe</a>
+            <!-- ✅ Remove button only on favourites page -->
+            <button class="remove-btn" onclick="removeFavourite(${index})">Remove from Favourites</button>
+          `;
+          section.appendChild(card);
+        });
+      }
+
+      // ✅ Remove function
+      window.removeFavourite = function(index) {
+        favourites.splice(index, 1);
+        localStorage.setItem(user + "_favourites", JSON.stringify(favourites));
+        alert("Recipe removed from favourites!");
+        location.reload(); // reload page to update list
+      };
+    }
+  </script>
+</body>
+</html>

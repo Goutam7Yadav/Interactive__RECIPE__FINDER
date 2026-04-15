@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recipe Details</title>
+  <style>
+    body {  margin: 0px;
+            font-family: fantasy;
+            min-height: 100vh;
+            background: url('Recipe_table.png') no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+         }
+    .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            height: 80px;
+            width: 100%;
+            background-color: darkolivegreen;
+            box-shadow:2px 5px 16px rgba(0, 0, 0, 0.25);
+
+          }
+    .logo { font-size: 40px;
+            color: white;
+            margin-left: 20px;
+         }
+    .to_home { font-size: 20px;
+         color: white; 
+         margin-right:25px;
+         }
+    .content { padding: 100px 20px 20px 20px; }
+    img { 
+        border-radius: 8px; 
+    }
+    .ingredients {
+         display: flex; flex-wrap: wrap; gap: 15px; 
+        }
+    .ingredient-card { 
+        width: 120px; text-align: center; 
+    }
+    canvas { margin-top: 20px;
+             max-width: 400px;   /* adjust as needed */
+             max-height: 250px;
+            }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <p class="logo">
+      <b style="color: red;">R</b>ecipe<b style="color: red;">{</b><b style="color:white;">}</b><b style="color: red;">F</b>inder
+    </p>
+    <a href="index.html" class="to_home">HOME</a>
+  </div>
+
+  <!-- Recipe detail section -->
+  <section class="content" id="recipe-detail">
+    <p>Loading recipe details...</p>
+  </section>
+
+  <!-- Chart.js for nutrition graph -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const apiKey = "261bdee267bc48049d04d2664cf2fb0b"; // replace with your Spoonacular API key
+    const params = new URLSearchParams(window.location.search);
+    const recipeId = params.get("id");
+
+    if (recipeId) {
+      fetch(`https://api.spoonacular.com/recipes/${recipeId}/information?apiKey=${apiKey}&includeNutrition=true`)
+        .then(res => res.json())
+        .then(data => {
+          const section = document.getElementById("recipe-detail");
+          section.innerHTML = `
+            <h2>${data.title}</h2>
+            <img src="${data.image}" alt="${data.title}" style="max-width:400px;" />
+            <h3>Ingredients</h3>
+            <div class="ingredients">
+              ${data.extendedIngredients.map(ing => `
+                <div class="ingredient-card">
+                  <img src="https://spoonacular.com/cdn/ingredients_100x100/${ing.image}" alt="${ing.name}" />
+                  <p>${ing.original}</p>
+                </div>
+              `).join("")}
+            </div>
+            <h3>Instructions</h3>
+            <p>${data.instructions || "No instructions available."}</p>
+            <h3>Nutrition Breakdown</h3>
+            <canvas id="nutritionChart" width="400" height="200"></canvas>
+          `;
+
+          // Nutrition graph
+          const ctx = document.getElementById('nutritionChart').getContext('2d');
+          const nutrients = data.nutrition.nutrients.filter(n => 
+            ["Calories","Fat","Carbohydrates","Protein"].includes(n.name)
+          );
+          new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: nutrients.map(n => n.name),
+              datasets: [{
+                label: 'Amount',
+                data: nutrients.map(n => n.amount),
+                backgroundColor: ['#f39c12','#e74c3c','#3498db','#2ecc71']
+              }]
+            },
+            options: {
+              responsive: true,
+              plugins: { legend: { display: false } }
+            }
+          });
+        })
+        .catch(err => {
+          document.getElementById("recipe-detail").innerHTML = `<p style="color:red;">Failed to load recipe details.</p>`;
+          console.error(err);
+        });
+    } else {
+      document.getElementById("recipe-detail").innerHTML = `<p style="color:red;">No recipe ID provided.</p>`;
+    }
+  </script>
+</body>
+</html>

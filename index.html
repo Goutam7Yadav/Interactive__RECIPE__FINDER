@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recipe Finder</title>
+  <link rel="stylesheet" href="style_home.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="nav-1">
+    <div class="box" id="logo-box">
+      <div class="icon">
+        <b style="color: red;">R</b>ecipe<b style="color: red;">{</b><b style="color:white;">}</b><b style="color: red;">F</b>inder
+      </div>
+    </div>
+
+    <div class="box" id="search-box">
+      <div class="search_box">
+        <label for="search" class="visually-hidden"></label>
+        <input type="text" id="search" placeholder="Search here" />
+      </div>
+    </div>
+
+    <div class="box" id="nav-box">
+      <ul class="sidebar">
+        <li onclick="hideSidebar()">
+          <a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="34px" viewBox="0 -960 960 960" width="34px" fill="white"><path d="m256-200-56-56 224-224-224-224 56-56 224 224 224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg></a>
+        </li>
+        <li><a href="index.html"><b style="color: darkolivegreen;">H</b>ome</a></li>
+        <li><a href="Login_Home.html" target="_blank"><b style="color: darkolivegreen;">L</b>ogin</a></li>
+        <li><a href="favourite.html" target="_blank"><b style="color: darkolivegreen;">F</b>avourite<b>❤️</b></a></li>
+        <li><a href="Recommendation.html" target="_blank"><b style="color: darkolivegreen;">R</b>ecommendation</a></li>
+        <li><a href="Ocassion.html" target="_blank"><b style="color: darkolivegreen;">O</b>ccasional Recommendation</a></li>
+        <li><a href="about.html" target="_blank"><b style="color: darkolivegreen;">A</b>bout Us</a></li>
+      </ul>
+      <ul>
+        <li onclick="showSidebar()" class="bar">
+          <a href="#"><svg xmlns="http://www.w3.org/2000/svg" height="34px" viewBox="0 -960 960 960" width="34px" fill="white"><path d="M120-240v-80h720v80H120Zm0-200v-80h720v80H120Zm0-200v-80h720v80H120Z"/></svg></a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Decorative Header Boxes -->
+  <div class="support-header">v4
+    <div class="boxsupport-1"></div>
+    <div class="boxsupport-2"></div>
+    <div class="boxsupport-3"></div>
+  </div>
+
+  <!-- Filter Navigation -->
+  <nav class="nav-2">
+    <div class="boxnav-2">
+      <ul>
+        <!-- Diet Toggle -->
+        <li>
+          <label for="diet"></label>
+          <select id="diet">
+            <option value="">All</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+            <option value="non-vegetarian">Non-Vegetarian</option>
+          </select>
+        </li> |
+
+        <!-- Cuisine Dropdown -->
+        <li>
+          <label for="cuisine"></label>
+          <select id="cuisine">
+            <option value="">Any Cuisine</option>
+            <option value="indian">Indian</option>
+            <option value="american">American</option>
+            <option value="chinese">Chinese</option>
+            <option value="italian">Italian</option>
+            <option value="mexican">Mexican</option>
+            <option value="french">French</option>
+            <option value="thai">Thai</option>
+            <option value="japanese">Japanese</option>
+            <option value="spanish">Spanish</option>
+            <option value="greek">Greek</option>
+            <option value="turkish">Turkish</option>
+            <option value="korean">Korean</option>
+            <option value="vietnamese">Vietnamese</option>
+            <option value="german">German</option>
+            <option value="british">British</option>
+            <option value="caribbean">Caribbean</option>
+            <option value="moroccan">Moroccan</option>
+            <option value="middle eastern">Middle Eastern</option>
+            <option value="russian">Russian</option>
+            <option value="brazilian">Brazilian</option>
+          </select>
+        </li> |
+
+        <!-- Ingredient Selector -->
+        <li>
+          <label for="ingredient"></label>
+          <select id="ingredient">
+            <option value="">Any Ingredient</option>
+            <optgroup label="Vegetables">
+              <option value="potato">Potato</option>
+              <option value="tomato">Tomato</option>
+              <option value="onion">Onion</option>
+              <option value="spinach">Spinach</option>
+              <option value="carrot">Carrot</option>
+              <option value="broccoli">Broccoli</option>
+              <option value="cauliflower">Cauliflower</option>
+              <option value="peas">Peas</option>
+            </optgroup>
+            <optgroup label="Fruits">
+              <option value="apple">Apple</option>
+              <option value="banana">Banana</option>
+              <option value="mango">Mango</option>
+              <option value="orange">Orange</option>
+              <option value="grapes">Grapes</option>
+              <option value="pineapple">Pineapple</option>
+              <option value="strawberry">Strawberry</option>
+              <option value="papaya">Papaya</option>
+            </optgroup>
+            <optgroup label="Proteins">
+              <option value="chicken">Chicken</option>
+              <option value="egg">Egg</option>
+              <option value="paneer">Paneer</option>
+              <option value="fish">Fish</option>
+              <option value="mutton">Mutton</option>
+              <option value="tofu">Tofu</option>
+              <option value="beef">Beef</option>
+              <option value="pork">Pork</option>
+            </optgroup>
+            <optgroup label="Grains">
+              <option value="rice">Rice</option>
+              <option value="wheat">Wheat</option>
+              <option value="quinoa">Quinoa</option>
+              <option value="oats">Oats</option>
+              <option value="barley">Barley</option>
+              <option value="corn">Corn</option>
+              <option value="millet">Millet</option>
+            </optgroup>
+            <optgroup label="Dairy">
+              <option value="milk">Milk</option>
+              <option value="cheese">Cheese</option>
+              <option value="butter">Butter</option>
+              <option value="yogurt">Yogurt</option>
+              <option value="cream">Cream</option>
+            </optgroup>
+            <optgroup label="Spices">
+              <option value="turmeric">Turmeric</option>
+              <option value="cumin">Cumin</option>
+              <option value="coriander">Coriander</option>
+              <option value="chili">Chili</option>
+              <option value="ginger">Ginger</option>
+              <option value="garlic">Garlic</option>
+              <option value="cardamom">Cardamom</option>
+              <option value="cloves">Cloves</option>
+            </optgroup>
+          </select>
+        </li> |
+
+        <!-- Search Button -->
+      <li><button id="search-btn">Search</button></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Results Section -->
+  <section id="results" class="results-container">
+    <!-- Recipe cards will be injected here by JS -->
+  </section>
+
+
+  <!-- External JS -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: fantasy; }
+    body {
+      display: flex; justify-content: center; align-items: center;
+      min-height: 100vh;
+      background: url('loginPage.jpg') no-repeat center center/cover;
+    }
+    .wrapper {
+      width: 420px; background: transparent;
+      border: 2px solid rgba(255,255,255,.2);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 10px rgba(255,255,255,.2);
+      color: #fff; border-radius: 10px; padding: 30px 40px;
+    }
+    .wrapper h1 { font-size: 36px; text-align: center; }
+    .input-box { position: relative; width: 100%; height: 50px; margin: 30px 0; }
+    .input-box input {
+      width: 100%; height: 100%; background: transparent;
+      border: 2px solid rgba(255,255,255,.2); border-radius: 40px;
+      font-size: 16px; color: #fff; padding: 20px 45px 20px 20px;
+      outline: none;
+    }
+    .input-box input::placeholder { color: #fff; }
+    .input-box i {
+      position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+      font-size: 20px;
+    }
+    .remember-forgot { display: flex; justify-content: space-between; font-size: 14.5px; margin: -15px 0 15px; }
+    .remember-forgot label input { accent-color: #fff; margin-right: 3px; }
+    .remember-forgot a { color: #fff; text-decoration: none; }
+    .remember-forgot a:hover { text-decoration: underline; }
+    .btn {
+      width: 100%; height: 45px; background: #fff; border: none; border-radius: 40px;
+      box-shadow: 0 0 10px rgba(0,0,0,.1); cursor: pointer;
+      font-size: 16px; color: #333; font-weight: 600;
+      transition:0.15s;
+    }
+    .btn:hover{
+      opacity: 0.7;
+    }
+    .btn:active{
+      opacity: 0.3;
+    }
+    .register-link { font-size: 14.5px; text-align: center; margin: 20px 0 15px; }
+    .register-link p a { color: #fff; text-decoration: none; font-weight: 600; cursor: pointer; }
+    .register-link p a:hover { text-decoration: underline; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <!-- Login Form -->
+    <form id="loginForm">
+      <h1>Login</h1>
+      <div class="input-box">
+        <input type="text" id="loginUser" placeholder="Username" required>
+        <i class='bx bxs-user'></i>
+      </div>
+      <div class="input-box">
+        <input type="password" id="loginPass" placeholder="Password" required>
+        <i class='bx bxs-lock-alt'></i>
+      </div>
+      <div class="remember-forgot">
+        <label><input type="checkbox">Remember me</label>
+      </div>
+      <button type="submit" class="btn">Login</button>
+      <div class="register-link">
+        <p>Don't have an account? <a onclick="toggleForms()">Register</a></p>
+      </div>
+    </form>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="hidden">
+      <h1>Register</h1>
+      <div class="input-box">
+        <input type="text" id="regUser" placeholder="New Username" required>
+        <i class='bx bxs-user'></i>
+      </div>
+      <div class="input-box">
+        <input type="password" id="regPass" placeholder="New Password" required>
+        <i class='bx bxs-lock-alt'></i>
+      </div>
+      <button type="submit" class="btn">Sign Up</button>
+      <div class="register-link">
+        <p>Already have an account? <a onclick="toggleForms()">Login</a></p>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleForms() {
+      const loginForm = document.getElementById('loginForm');
+      const registerForm = document.getElementById('registerForm');
+      loginForm.classList.toggle('hidden');
+      registerForm.classList.toggle('hidden');
+    }
+
+    // Registration
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const user = document.getElementById('regUser').value;
+      const pass = document.getElementById('regPass').value;
+
+      localStorage.setItem('chefUser', user);
+      localStorage.setItem('chefPass', pass);
+
+      alert("Registration Successful! Please Login.");
+      toggleForms();
+    });
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const enteredUser = document.getElementById('loginUser').value;
+      const enteredPass = document.getElementById('loginPass').value;
+
+      const savedUser = localStorage.getItem('chefUser');
+      const savedPass = localStorage.getItem('chefPass');
+
+      if (enteredUser === savedUser && enteredPass === savedPass) {
+        alert("Login Successful!");
+        localStorage.setItem("loggedInUser", enteredUser); //  store session
+        window.location.href = "index.html"; //  redirect to home page
+      } else {
+        alert("Invalid Username or Password!");
+      }
+    });
+  </script>
+</body>
+</html>

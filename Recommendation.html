@@ -1,0 +1,122 @@
+<!--e1ead90fd2ea418fa29d1d518cc9d913-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recommendations - Recipe Finder</title>
+  <style>
+    body {
+       margin: 0;
+        font-family: fantasy;
+         min-height: 100vh;
+            background: url('Recommendation.png') no-repeat;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+
+     }
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      position: fixed; height: 80px; width: 100%; background-color: darkolivegreen;
+      box-shadow:2px 5px 16px rgba(0, 0, 0, 0.25);
+
+    }
+    .logo { font-size: 40px; color: white; margin-left: 20px; }
+    .to_home { font-size: 20px; color: white; margin-right: 25px; text-decoration: none; }
+    .content { padding: 100px 20px 20px 20px; }
+    .recipe-card {
+      border: 1px solid #ccc; border-radius: 6px; padding: 10px;
+      margin: 10px 0; max-width: 300px; background: #fff;
+    }
+    .recipe-card img { max-width: 100%; border-radius: 6px; }
+    .recipe-card h3 { margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <p class="logo">
+      <b style="color: red;">R</b>ecipe<b style="color: red;">{</b><b style="color:white;">}</b><b style="color: red;">F</b>inder
+    </p>
+    <a href="index.html" class="to_home">HOME</a>
+  </div>
+
+  <section class="content">
+    <h2>Recommended Recipes Based on Your Favourites</h2>
+    <div id="favourite-recommendations">Loading...</div>
+  </section>
+<script>
+const user = localStorage.getItem("loggedInUser");
+if (!user) {
+  alert("You must login to view recommendations!");
+  window.location.href = "Login_Home.html";
+}
+
+const apiKey = "261bdee267bc48049d04d2664cf2fb0b";
+const favourites = JSON.parse(localStorage.getItem(user + "_favourites")) || [];
+
+const container = document.getElementById("favourite-recommendations");
+
+// --- Show related recipes based on favourites ---
+if (favourites.length > 0) {
+  const keyword = favourites[0].title.split(" ")[0]; 
+
+  fetch(`https://api.spoonacular.com/recipes/complexSearch?apiKey=${apiKey}&query=${keyword}&number=5`)
+    .then(res => res.json())
+    .then(data => {
+      container.innerHTML = "<h3>Recipes based on your favourites:</h3>";
+      if (!data.results || data.results.length === 0) {
+        container.innerHTML += "<p>No related recipes found.</p>";
+        return;
+      }
+      data.results.forEach(recipe => {
+        const card = document.createElement("div");
+        card.className = "recipe-card";
+        card.innerHTML = `
+          <img src="${recipe.image}" alt="${recipe.title}"/>
+          <h3>${recipe.title}</h3>
+          <a href="recipe.html?id=${recipe.id}">View Recipe</a>
+        `;
+        container.appendChild(card);
+      });
+
+      // After showing favourite-based recipes, also show random ones
+      loadRandomRecipes();
+    })
+    .catch(() => {
+      container.innerHTML = "Error fetching recommendations.";
+    });
+} else {
+  container.innerHTML = "No favourites yet.";
+  // Still show random recipes even if no favourites
+  loadRandomRecipes();
+}
+
+// --- Function to fetch random recipes ---
+function loadRandomRecipes() {
+  fetch(`https://api.spoonacular.com/recipes/random?apiKey=${apiKey}&number=3`)
+    .then(res => res.json())
+    .then(data => {
+      container.innerHTML += "<h3>Random Recipes You Might Like:</h3>";
+      if (!data.recipes || data.recipes.length === 0) {
+        container.innerHTML += "<p>No random recipes found.</p>";
+        return;
+      }
+      data.recipes.forEach(recipe => {
+        const card = document.createElement("div");
+        card.className = "recipe-card";
+        card.innerHTML = `
+          <img src="${recipe.image}" alt="${recipe.title}"/>
+          <h3>${recipe.title}</h3>
+          <a href="recipe.html?id=${recipe.id}">View Recipe</a>
+        `;
+        container.appendChild(card);
+      });
+    })
+    .catch(() => {
+      container.innerHTML += "<p>Error fetching random recipes.</p>";
+    });
+}
+</script>
+</body>
+</html>
